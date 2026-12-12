@@ -1,12 +1,9 @@
 - file: foc-design
-  has_audio: true
   zh-CN: 基于FOC方案的软硬件设计
   en-US: Hardware and Software Design for Field-Oriented Control
 - file: four-module-swerve
-  has_audio: true
   zh-CN: 四舵轮的演示视频
   en-US: Four-Module Swerve Drive Demo
 - file: robocon-ball-pickup
-  has_audio: true
   zh-CN: 全自动机器人自主抓球演示
   en-US: Autonomous Ball Pickup Demo
