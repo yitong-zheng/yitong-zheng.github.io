@@ -1,0 +1,24 @@
+- title: Train
+  videos:
+    - file: train_v1
+      zh-CN: Train v1
+      en-US: Train v1
+    - file: train_v2
+      zh-CN: Train v2
+      en-US: Train v2
+- title: Sim2Sim
+  videos:
+    - file: sim2sim_v1
+      zh-CN: Sim2Sim v1
+      en-US: Sim2Sim v1
+    - file: sim2sim_v2
+      zh-CN: Sim2Sim v2
+      en-US: Sim2Sim v2
+- title: Real Robot
+  photo: real_robot.jpg
+  zh-CN: 轮足机械臂真机
+  en-US: Wheeled biped with a robot arm
+  videos:
+    - file: real_robot_demo
+      zh-CN: Sim2Real
+      en-US: Sim2Real

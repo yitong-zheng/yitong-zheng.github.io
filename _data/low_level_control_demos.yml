@@ -1,0 +1,8 @@
+- file: foc-design
+  has_audio: true
+  zh-CN: 基于FOC方案的软硬件设计
+  en-US: Hardware and Software Design for Field-Oriented Control
+- file: four-module-swerve
+  has_audio: true
+  zh-CN: 四舵轮的演示视频
+  en-US: Four-Module Swerve Drive Demo

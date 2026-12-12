@@ -1,29 +1,52 @@
 {% include base_path %}
+{% if page_language == 'en' %}
+  {% assign home_path = '/en/' %}
+  {% assign other_home_path = '/' %}
+  {% assign language_label = '中文' %}
+  {% assign switch_label = 'Switch to Chinese' %}
+  {% assign navigation_label = 'Main navigation' %}
+  {% assign more_label = 'More navigation links' %}
+  {% assign theme_label = 'Toggle color theme' %}
+{% else %}
+  {% assign home_path = '/' %}
+  {% assign other_home_path = '/en/' %}
+  {% assign language_label = 'EN' %}
+  {% assign switch_label = '切换到英文' %}
+  {% assign navigation_label = '主导航' %}
+  {% assign more_label = '更多导航链接' %}
+  {% assign theme_label = '切换颜色主题' %}
+{% endif %}
 <div class="masthead">
   <div class="masthead__inner-wrap">
     <div class="masthead__menu">
-      <nav id="site-nav" class="greedy-nav">
+      <a class="masthead__brand" href="{{ base_path }}{{ home_path }}">{{ localized_site_title | escape }}</a>
+      <nav id="site-nav" class="greedy-nav" aria-label="{{ navigation_label }}">
         <ul class="visible-links">
-          <li class="masthead__menu-item masthead__menu-item--lg persist {% if page.url == '/' or page.url == '/index.html' %}selected{% endif %}">
-            <a href="{{ base_path }}/">{{ site.title }}</a>
-          </li>
-          {% for link in site.data.navigation.main %}
+          {% for item in site.data.navigation.main %}
+            {% assign link = item[page_language] | default: item %}
             {% if link.url contains 'http' %}
               {% assign domain = '' %}
             {% else %}
               {% assign domain = base_path %}
             {% endif %}
-            <li class="masthead__menu-item {% if page.url contains link.url and link.url != '/' %}selected{% endif %}">
-              <a href="{{ domain }}{{ link.url }}">{{ link.title }}</a>
+            <li class="masthead__menu-item">
+              <a href="{{ domain }}{{ link.url }}"{% if page.url == link.url %} aria-current="page"{% endif %}>{{ link.title }}</a>
             </li>
           {% endfor %}
-          <li id="theme-toggle" class="masthead__menu-item persist tail">
-            <button type="button" aria-label="Toggle color theme"><i id="theme-icon" class="fa-solid fa-sun" aria-hidden="true" title="toggle theme"></i></button>
-          </li>
         </ul>
-        <button class="greedy-nav__toggle" type="button"><span class="navicon"></span></button>
+        <button class="greedy-nav__toggle hidden" type="button" aria-label="{{ more_label }}"><span class="navicon"></span></button>
         <ul class="hidden-links hidden"></ul>
       </nav>
+      <div class="masthead__actions">
+        <a class="masthead__action masthead__language-toggle"
+           href="{{ page.alternate_url | default: other_home_path | relative_url }}"
+           hreflang="{{ alternate_locale }}" aria-label="{{ switch_label }}" title="{{ switch_label }}">
+          <span lang="{{ alternate_locale }}">{{ language_label }}</span>
+        </a>
+        <button id="theme-toggle" class="masthead__action" type="button" aria-label="{{ theme_label }}">
+          <i id="theme-icon" class="fa-solid fa-sun" aria-hidden="true"></i>
+        </button>
+      </div>
     </div>
   </div>
 </div>

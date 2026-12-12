@@ -45,6 +45,9 @@
 }
 
 .masthead__menu {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.5fr) minmax(0, 1fr);
+  align-items: center;
 
   ul {
     margin: 0;
@@ -54,28 +57,63 @@
   }
 }
 
-.masthead__menu-item {
-  background-color: var(--global-bg-color);
-  display: block;
-  list-style-type: none;
-  white-space: nowrap;
+.masthead__brand {
+  justify-self: start;
+  color: var(--global-masthead-link-color);
+  font-weight: 700;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
 
-  &--lg {
-    padding-right: 2em;
-    font-weight: 700;
+.masthead__actions {
+  justify-self: end;
+  display: flex;
+  gap: 0.125rem;
+
+  @include breakpoint($small) {
+    gap: 0.25rem;
   }
 }
 
-.masthead__menu-item.selected a {
-  color: var(--global-text-color);
-  font-weight: 700;
-  border-bottom: 2px solid var(--global-text-color);
-  pointer-events: none; /* Move this here */
-  cursor: default; /* Move this here too */
+.masthead__action {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--global-masthead-link-color);
+  font: inherit;
+  cursor: pointer;
+
+  @include breakpoint($small) {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+
+  &:hover {
+    background: color-mix(in srgb, currentColor 10%, transparent);
+  }
+
+  &:focus-visible {
+    outline: 2px solid currentColor;
+  }
 }
 
-.masthead__menu-item.selected a:hover {
-  color: var(--global-text-color);
-  border-bottom: 2px solid var(--global-text-color);
-  /* No need to repeat pointer-events and cursor here */
+.masthead__language-toggle {
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.masthead__menu-item {
+  white-space: nowrap;
+
+  a[aria-current="page"] {
+    color: var(--global-text-color);
+    font-weight: 700;
+    box-shadow: inset 0 -2px currentColor;
+  }
 }

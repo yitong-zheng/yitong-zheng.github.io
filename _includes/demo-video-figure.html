@@ -1,0 +1,18 @@
+{% assign demo = include.demo %}
+{% assign demo_locale = page.locale | default: site.locale %}
+{% assign video_path = include.directory | append: demo.file %}
+<figure>
+  <video data-demo-video{% if demo.has_audio %} data-has-audio{% endif %} muted loop playsinline controls preload="none"
+         aria-labelledby="demo-{{ demo.file }}"
+         poster="{{ video_path | append: '.jpg' | relative_url }}"
+         src="{{ video_path | append: '.mp4' | relative_url }}{% if demo.has_audio %}?audio=1{% endif %}"></video>
+  <input class="demo-seek" type="range" min="0" value="0" step="0.1" hidden disabled
+         aria-label="{{ demo[demo_locale] | escape }} · {% if demo_locale == 'en-US' %}Playback position{% else %}播放进度{% endif %}">
+  <figcaption id="demo-{{ demo.file }}">{{ demo[demo_locale] | escape }}</figcaption>
+  {% if demo.has_audio %}
+    <button type="button" class="demo-sound-toggle" aria-pressed="false" hidden>
+      <i class="fa-solid" aria-hidden="true"></i>
+      {% if demo_locale == 'en-US' %}Sound{% else %}声音{% endif %}
+    </button>
+  {% endif %}
+</figure>

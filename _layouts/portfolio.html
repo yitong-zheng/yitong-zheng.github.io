@@ -1,0 +1,28 @@
+---
+layout: archive
+---
+
+{% assign portfolio_locale = page.locale | default: site.locale %}
+{% assign projects = site.portfolio | where: "locale", portfolio_locale | sort: "resume_order" %}
+<div class="portfolio-resume">
+  <section class="internship-overview">
+    <h2>{% if portfolio_locale == "en-US" %}Internships{% else %}实习经历{% endif %}</h2>
+    <dl>
+      {% for internship in site.data.internships %}
+        <div class="internship-overview__entry">
+          <dt>
+            {% assign company = internship.company %}
+            {% if portfolio_locale == "en-US" %}{% assign company = internship.company_en | default: company %}{% endif %}
+            <img src="{{ internship.logo | prepend: '/images/portfolio/' | relative_url }}" alt="{{ company | escape }}">
+          </dt>
+          <dd class="internship-overview__role">{{ internship[portfolio_locale] | escape }}</dd>
+          <dd class="internship-overview__dates">{{ internship.start }}–<wbr>{{ internship.end }}</dd>
+        </div>
+      {% endfor %}
+    </dl>
+  </section>
+  {% include portfolio-section.html projects=projects heading=page.research_heading %}
+  <section class="technical-stack">
+    {{ content }}
+  </section>
+</div>

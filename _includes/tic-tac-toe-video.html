@@ -1,0 +1,11 @@
+{% assign demo_locale = page.locale | default: site.locale %}
+<figure class="tic-tac-toe-demo" markdown="0">
+  <video class="tic-tac-toe-video" data-demo-video muted loop playsinline controls preload="none"
+         width="568" height="320" aria-label="{{ page.title | escape }}"
+         poster="{{ '/assets/videos/vlm-tic-tac-toe/linker-hand.jpg' | relative_url }}"
+         src="{{ '/assets/videos/vlm-tic-tac-toe/linker-hand.mp4' | relative_url }}"></video>
+  <input class="demo-seek" type="range" min="0" value="0" step="0.1" hidden disabled
+         aria-label="{{ page.title | escape }} · {% if demo_locale == 'en-US' %}Playback position{% else %}播放进度{% endif %}">
+  <figcaption>{% if demo_locale == 'en-US' %}Demo{% else %}Demo 演示{% endif %}</figcaption>
+</figure>
+<script type="module" src="{{ '/assets/js/demo-videos.js' | relative_url }}"></script>

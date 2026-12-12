@@ -3,9 +3,18 @@ layout: compress
 ---
 
 {% include base_path %}
+{% assign page_locale = page.locale | default: site.locale %}
+{% assign page_language = page_locale | slice: 0, 2 %}
+{% assign localized_site_title = site.title %}
+{% if page_language == 'en' %}
+  {% assign alternate_locale = 'zh-CN' %}
+{% else %}
+  {% assign alternate_locale = 'en-US' %}
+  {% assign localized_site_title = site.title_zh | default: site.title %}
+{% endif %}
 
 <!doctype html>
-<html lang="{{ site.locale | slice: 0,2 }}" class="no-js"{% if site.site_theme == "dark" %} data-theme="dark"{% endif %}>
+<html lang="{{ page_locale }}" class="no-js"{% if site.site_theme == "dark" %} data-theme="dark"{% endif %}>
   <head>
     {% include head.html %}
     {% include head/custom.html %}
@@ -18,13 +27,7 @@ layout: compress
 
     {{ content }}
 
-    <div class="page__footer">
-      <footer>
-        {% include footer/custom.html %}
-        {% include footer.html %}
-      </footer>
-    </div>
-
+    {% include footer/custom.html %}
     {% include scripts.html %}
 
   </body>

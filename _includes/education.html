@@ -1,0 +1,22 @@
+{% assign education_locale = page.locale | default: site.locale %}
+<section class="education-overview" aria-labelledby="education-heading">
+  <h2 id="education-heading">{{ include.heading | escape }}</h2>
+  <dl>
+    {% for education in site.data.education %}
+      {% assign entry = education[education_locale] %}
+      <div class="education-overview__entry">
+        <dt>
+          {{ entry.university | escape }}
+          <span class="education-overview__detail">{{ entry.school | escape }}</span>
+        </dt>
+        <dd class="education-overview__program">
+          <strong>{{ entry.program | escape }}</strong>
+          <span class="education-overview__detail">{{ entry.degree | escape }}</span>
+        </dd>
+        <dd class="education-overview__dates">
+          <time datetime="{{ education.start }}">{{ education.start | replace: '-', '.' }}</time>–<wbr><time datetime="{{ education.end }}">{{ education.end | replace: '-', '.' }}</time>
+        </dd>
+      </div>
+    {% endfor %}
+  </dl>
+</section>

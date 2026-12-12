@@ -1,0 +1,19 @@
+{% assign media_dir = '/assets/videos/loco-manip/' %}
+{% assign gallery_locale = page.locale | default: site.locale %}
+<p class="visually-hidden">{% if gallery_locale == 'en-US' %}Train v1 and v2 lead to their respective Sim2Sim demos. Sim2Sim v2 connects to both the robot photo and the Sim2Real demo.{% else %}Train v1 和 v2 分别对应 Sim2Sim v1 和 v2。Sim2Sim v2 连接真机照片和 Sim2Real 演示。{% endif %}</p>
+<div class="demo-gallery loco-manip-gallery" markdown="0">
+  {% for stage in site.data.loco_manip_demos %}
+    <section class="loco-stage--{{ stage.title | slugify }}">
+      <h5>{{ stage.title }}</h5>
+      {% if stage.photo %}
+        <figure class="loco-robot-photo">
+          <img src="{{ media_dir | append: stage.photo | relative_url }}" loading="lazy" alt="{{ stage[gallery_locale] | escape }}">
+        </figure>
+      {% endif %}
+      {% for clip in stage.videos %}
+        {% include demo-video-figure.html demo=clip directory=media_dir %}
+      {% endfor %}
+    </section>
+  {% endfor %}
+</div>
+<script type="module" src="{{ '/assets/js/demo-videos.js' | relative_url }}"></script>

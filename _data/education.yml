@@ -1,0 +1,24 @@
+- start: "2025-09"
+  end: "2027-06"
+  zh-CN:
+    university: 澳门大学
+    school: 信息学院
+    program: 机器人及其自主系统
+    degree: 硕士在读
+  en-US:
+    university: University of Macau
+    school: School of Information
+    program: Robotics and Autonomous Systems
+    degree: MSc in progress
+- start: "2021-09"
+  end: "2025-06"
+  zh-CN:
+    university: 西南科技大学
+    school: 信息工程学院
+    program: 自动化
+    degree: 本科
+  en-US:
+    university: Southwest University of Science and Technology
+    school: School of Information Engineering
+    program: Automation
+    degree: Bachelor’s degree

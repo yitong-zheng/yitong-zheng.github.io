@@ -174,16 +174,20 @@
 
 .greedy-nav {
   position: relative;
-  min-width: 250px;
+  min-width: 0;
   background: var(--global-bg-color);
 
-  a,
-  #theme-toggle > button {
+  a {
     display: block;
-    margin: 0 1rem;
+    margin: 0 0.45rem;
     padding: 0.5rem 0;
     color: var(--global-masthead-link-color);
     text-decoration: none;
+    transition: color 0.2s ease-in-out;
+
+    @include breakpoint($small) {
+      margin-inline: 1.5rem;
+    }
 
     &:hover {
       color: var(--global-masthead-link-color-hover);
@@ -206,48 +210,18 @@
 
   .visible-links {
     display: table;
+    margin-inline: auto;
+
+    @media (max-width: 380px) {
+      font-size: 0.875rem;
+    }
 
     li {
       display: table-cell;
       vertical-align: middle;
-
-      &:first-child {
-        font-weight: bold;
-        text-wrap: wrap;
-
-        a {
-          margin-left: 0;
-        }
-      }
-
-      &:last-child {
-        a {
-          margin-right: 0;
-        }
-      }
     }
 
-    #theme-toggle {
-      > button {
-        margin-right: 0;
-        width: 25px;
-        display: flex;
-        justify-content: center;
-        cursor: pointer;
-        background: transparent;
-        border: 0;
-        font: inherit;
-        transition: $global-transition;
-
-        &:focus-visible {
-          outline: 2px solid currentColor;
-          outline-offset: 4px;
-        }
-      }
-    }
-
-    a,
-    #theme-toggle > button {
+    a {
       position: relative;
 
       &:before {

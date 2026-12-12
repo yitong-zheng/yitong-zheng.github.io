@@ -1,0 +1,20 @@
+{% assign entries = include.projects | where: "section", include.heading %}
+{% if entries.size > 0 %}
+  <section>
+    <h2>{{ include.heading | escape }}</h2>
+    {% for project in entries %}
+      <article id="{{ project.slug | escape }}">
+        {% if project.research_context %}
+          <div class="research-summary">
+            <h3>{{ project.title | escape }}</h3>
+            <p>{{ project.research_context | escape }}</p>
+            <span>{{ project.submission_status | escape }}</span>
+          </div>
+        {% else %}
+          <h3>{{ project.title | escape }}</h3>
+          {{ project.content | markdownify }}
+        {% endif %}
+      </article>
+    {% endfor %}
+  </section>
+{% endif %}

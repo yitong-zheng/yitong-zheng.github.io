@@ -1,0 +1,7 @@
+- file: lqr-prototype
+  zh-CN: LQR样机演示
+  en-US: LQR Prototype Demo
+- file: lqr-perception
+  has_audio: true
+  zh-CN: LQR+Perception演示
+  en-US: LQR + Perception Demo

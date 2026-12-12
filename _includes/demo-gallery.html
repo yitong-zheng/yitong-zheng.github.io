@@ -1,0 +1,6 @@
+<div class="demo-gallery {{ include.gallery_class }}" markdown="0">
+  {% for demo in include.demos %}
+    {% include demo-video-figure.html demo=demo directory=include.directory %}
+  {% endfor %}
+</div>
+<script type="module" src="{{ '/assets/js/demo-videos.js' | relative_url }}"></script>
