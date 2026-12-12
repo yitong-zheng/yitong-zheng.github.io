@@ -264,6 +264,18 @@
   }
 }
 
+.dreamer-intro {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+
+  img {
+    width: 7rem;
+    height: auto;
+    border-radius: 0.3rem;
+  }
+}
+
 .venture-photos {
   display: flex;
   flex-wrap: wrap;
@@ -435,7 +447,42 @@
   justify-content: center;
 }
 
-.hardware-videos { max-width: 36rem; }
+.robocon-intro {
+  display: grid;
+  gap: 0.75rem 1.25rem;
+  align-items: start;
+
+  @include breakpoint($medium) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 36%);
+  }
+}
+
+.robocon-debug {
+  display: block;
+  margin: 0.8rem 0 0;
+
+  iframe {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    height: auto;
+    margin: 0 0 0.25rem;
+    border: 0;
+  }
+}
+
+.hardware-videos {
+  max-width: 54rem;
+  grid-auto-flow: row;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  figure:last-child { grid-column: 1 / -1; }
+
+  @include breakpoint($medium) {
+    grid-template-columns: 9fr 9fr 28fr;
+    figure:last-child { grid-column: auto; }
+  }
+}
 
 .lqr-videos,
 .hardware-videos {
@@ -443,6 +490,8 @@
 
   video { aspect-ratio: 9 / 16; }
 }
+
+.hardware-videos video[aria-labelledby="demo-robocon-ball-pickup"] { aspect-ratio: 16 / 9; }
 
 .loco-manip-gallery,
 .lqr-videos,

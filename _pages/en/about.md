@@ -6,14 +6,17 @@ author_profile: true
 alternate_url: /about/
 ---
 
-The Dreamer
+<p class="dreamer-intro" markdown="0">
+  <span>The Dreamer</span>
+  <img src="{{ '/images/dreamer.jpg' | relative_url }}" alt="Yitong Zheng" width="420" height="280">
+</p>
 
 {% include education.html heading="Education" %}
 
 <section class="venture-experience" aria-labelledby="venture-heading" markdown="1">
 <h2 id="venture-heading">Entrepreneurial Experience</h2>
 
-<details open markdown="1">
+<details markdown="1">
 <summary markdown="0"><h3>Shenzhen InnoX</h3></summary>
 
 #### SWAYFOIL Water Board

@@ -49,13 +49,19 @@ redirect_from:
 <details open="open" markdown="1">
 <summary markdown="0"><h3>Low-Level Robot Control</h3></summary>
 
+<div class="robocon-intro" markdown="1">
+<div markdown="1">
+
 #### Swerve Drive and Motion Control for ROBOCON
 {: #robocon-motion-control}
 
 National university robotics competition · Controls lead · Apr 2023–Jul 2024
 
 - Independently built the team’s first swerve-drive control stack and developed analytical forward and inverse kinematics for the arm. Maintained controllers for mecanum, omni-wheel, three-module swerve, and four-module swerve chassis, all running at **1 kHz**.
-- The team earned **two national first prizes and one national second prize**. I released the swerve kinematics and steering arc selection used for homing. [Swerve-drive simulation code](https://github.com/yitong-zheng/Independent_steering_wheel_robot)
+
+</div>
+{% include robocon-debug-video.html %}
+</div>
 
 #### Motor Control (FOC)
 
@@ -66,6 +72,10 @@ National university robotics competition · Controls lead · Apr 2023–Jul 2024
 
 - Estimated attitude with an extended Kalman filter (EKF), gated observations with a chi-squared test, and fitted temperature-dependent sensor bias from measurements. **Euler-angle drift stayed below 0.5° on all three axes over 30 minutes.**
 - Combined IMU readings with two omni-wheel encoders and laser ranging to achieve positioning accuracy as fine as **1 mm**.
+
+#### Results
+
+- The team earned **two national first prizes and one national second prize**. I released the swerve kinematics and steering arc selection used for homing. [Swerve-drive simulation code](https://github.com/yitong-zheng/Independent_steering_wheel_robot)
 
 {% include demo-gallery.html demos=site.data.low_level_control_demos directory="/assets/videos/low-level-control/" gallery_class="hardware-videos" %}
 

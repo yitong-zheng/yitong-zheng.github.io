@@ -8,14 +8,17 @@ redirect_from:
   - /zh/about/
 ---
 
-梦想家
+<p class="dreamer-intro" markdown="0">
+  <span>梦想家</span>
+  <img src="{{ '/images/dreamer.jpg' | relative_url }}" alt="郑祎童" width="420" height="280">
+</p>
 
 {% include education.html heading="教育经历" %}
 
 <section class="venture-experience" aria-labelledby="venture-heading" markdown="1">
 <h2 id="venture-heading">创业经历</h2>
 
-<details open markdown="1">
+<details markdown="1">
 <summary markdown="0"><h3>Shenzhen InnoX</h3></summary>
 
 #### SWAYFOIL 水上滑板

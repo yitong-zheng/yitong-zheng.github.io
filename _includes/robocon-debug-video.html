@@ -1,0 +1,9 @@
+{% if page.locale == 'en-US' %}
+  {% assign video_title = 'ROBOCON debugging session' %}
+{% else %}
+  {% assign video_title = 'ROBOCON 调试视频' %}
+{% endif %}
+<figure class="robocon-debug" markdown="0">
+  <iframe src="https://player.bilibili.com/player.html?bvid=BV1FXvWeEEpt&amp;page=1&amp;autoplay=0" title="{{ video_title }}" loading="lazy" allowfullscreen></iframe>
+  <figcaption><a href="https://www.bilibili.com/video/BV1FXvWeEEpt/">{{ video_title }} · Bilibili</a></figcaption>
+</figure>

@@ -49,13 +49,19 @@ redirect_from:
 <details open="open" markdown="1">
 <summary markdown="0"><h3>机器人底层控制</h3></summary>
 
+<div class="robocon-intro" markdown="1">
+<div markdown="1">
+
 #### ROBOCON 舵轮机器人与运动控制
 {: #robocon-motion-control}
 
 全国大学生机器人大赛 · 电控组长 · 2023.04–2024.07
 
 - 独立开发队内首台舵轮机器人控制系统和机械臂解析正、逆运动学。负责麦克纳姆轮、全向轮、三舵轮和四舵轮底盘的控制代码，四类底盘的控制频率均达 **1 kHz**。
-- 团队获**全国一等奖两项、全国二等奖一项**。开源舵轮运动学与归位时的转向圆弧选择实现。[舵轮仿真代码](https://github.com/yitong-zheng/Independent_steering_wheel_robot)
+
+</div>
+{% include robocon-debug-video.html %}
+</div>
 
 #### 电机控制（FOC）
 
@@ -66,6 +72,10 @@ redirect_from:
 
 - 用扩展卡尔曼滤波器（EKF）估计姿态，以卡方检验筛选观测。用实测数据拟合传感器零偏随温度的变化，**30 分钟内三轴欧拉角漂移均小于 0.5°**。
 - 将 IMU 与双全向轮编码器、激光测距融合，定位精度可达 **1 mm**。
+
+#### 成果
+
+- 团队获**全国一等奖两项、全国二等奖一项**。开源舵轮运动学与归位时的转向圆弧选择实现。[舵轮仿真代码](https://github.com/yitong-zheng/Independent_steering_wheel_robot)
 
 {% include demo-gallery.html demos=site.data.low_level_control_demos directory="/assets/videos/low-level-control/" gallery_class="hardware-videos" %}
 
